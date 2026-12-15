@@ -332,6 +332,9 @@ function bindControls() {
     if (state.finished && remaining() > 0) startLevel(Math.min(LEVELS.length - 1, state.level + 1));
     else startLevel(state.level);
   });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.running && !state.paused && !state.finished) togglePause(true);
+  });
   document.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
     const step = event.shiftKey ? 42 : 18;
