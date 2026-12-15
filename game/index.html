@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Ponds — Spot the Difference</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Ponds</h1>
+        <p id="levelName">Dawn Harbor</p>
+      </div>
+    </div>
+    <div class="hudStats">
+      <div class="stat big"><label>Remaining</label><strong id="remaining">7</strong></div>
+      <div class="stat"><label>Found</label><strong id="foundCount">0/7</strong></div>
+      <div class="stat"><label>Time</label><strong id="timer">2:30</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Combo</label><strong id="combo">×1</strong></div>
+    </div>
+    <div class="hudButtons">
+      <button id="hintBtn" type="button">Hint <span id="hints">3</span></button>
+      <button id="pauseBtn" type="button">Pause</button>
+      <button id="restartBtn" type="button">Restart</button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </header>
+
+  <div id="timerTrack" aria-hidden="true"><div id="timerBar"></div></div>
+  <div id="progressDots" aria-label="Differences found"></div>
+
+  <main id="stage">
+    <section class="panel" id="panelA">
+      <div class="panelTag">Original</div>
+      <canvas id="canvasA" width="800" height="600" aria-label="Original picture. Click a difference."></canvas>
+      <div class="markers" id="markersA"></div>
+    </section>
+    <div id="versus" aria-hidden="true">≠</div>
+    <section class="panel" id="panelB">
+      <div class="panelTag twin">Twin</div>
+      <canvas id="canvasB" width="800" height="600" aria-label="Twin picture. Click a difference."></canvas>
+      <div class="markers" id="markersB"></div>
+    </section>
+
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="eyebrow" id="overlayEyebrow">Level complete</p>
+        <h2 id="overlayTitle">Every ripple found</h2>
+        <p id="overlayText"></p>
+        <div class="stars" id="overlayStars" aria-hidden="true"></div>
+        <div class="cardButtons">
+          <button id="overlayPrimary" type="button">Next scene</button>
+          <button id="overlaySecondary" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <nav id="levelNav" aria-label="Scenes"></nav>
+    <p class="howto">Click either picture · Arrow keys move the ring · Enter marks · H hint · P pause · M mute</p>
+  </footer>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
